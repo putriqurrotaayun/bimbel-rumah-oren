@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = "TEMPEL_URL_WEB_APP_EXEC_KAMU_DISINI";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt28L60An7LUVUjY4ANTuCG2qcVgJsIJPwEJXCr5qzjx_R5izH-3TFn5wviZXCOjBDzg/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("formPendaftaran");
