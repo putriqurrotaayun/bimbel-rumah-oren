@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt28L60An7LUVUjY4ANTuCG2qcVgJsIJPwEJXCr5qzjx_R5izH-3TFn5wviZXCOjBDzg/exec";
+const APPS_SCRIPT_URL = "TEMPEL_URL_WEB_APP_EXEC_KAMU_DISINI";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("formPendaftaran");
@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
     pra: { min: 0, max: 0 },
     SD: { min: 1, max: 6 },
     SMP: { min: 7, max: 9 },
-    SMA: { min: 10, max: 12 },
   };
 
   function sinkronkanBatasKelas() {
@@ -104,12 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const turnstileResponse = form.querySelector('[name="cf-turnstile-response"]')?.value;
-    if (!turnstileResponse) {
-      alert("Silakan centang verifikasi keamanan (bukan robot) terlebih dahulu.");
-      return;
-    }
-
     const data = Object.fromEntries(new FormData(form).entries());
     const labelJenjang = jenjang === "pra" ? "Pra-Sekolah" : jenjang;
 
@@ -120,7 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
       kelas: nilaiKelas,
       phone: String(data.phone || "").trim(),
       website: String(data.website || "").trim(),
-      turnstileToken: turnstileResponse,
     };
 
     if (btnSubmit) {
@@ -159,7 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       form.reset();
-      if (window.turnstile) window.turnstile.reset();
       sinkronkanBatasKelas();
 
       formWrapper?.classList.add("d-none");
@@ -178,7 +169,6 @@ document.addEventListener("DOMContentLoaded", () => {
   btnDaftarLagi?.addEventListener("click", () => {
     konfirmasiPage?.classList.add("d-none");
     formWrapper?.classList.remove("d-none");
-    if (window.turnstile) window.turnstile.reset();
     document.getElementById("nama")?.focus();
   });
 
